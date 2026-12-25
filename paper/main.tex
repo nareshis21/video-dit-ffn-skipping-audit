@@ -224,6 +224,13 @@ Switching to \texttt{delta\_tile\_ffn} cut Layer~15 oracle error by \textbf{3.8$
   \item Even at Wan~2.1's native \textbf{50 steps} with BF16 caching, dense \textbf{5+5 bookend steps}, and lag=1 ($R=2$), consecutive-step drift remains \textbf{45.5\%} (step~10), \textbf{22.9\%} (step~25), and \textbf{15.9\%} (step~40). At 20\% skip, output is visually similar to dense (0.9421 cosine, 15.45~dB PSNR) but runs \textbf{0.82$\times$ slower}; at 60\%--70\% skip, speedup turns positive (1.04$\times$--1.12$\times$ overall, 1.19$\times$--1.48$\times$ delta step) but PSNR drops to \textbf{10.68--11.98~dB}.
 \end{itemize}
 
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig5_visual_comparison.pdf}
+  \caption{Qualitative keyframe comparison on \textsc{Wan~2.1-T2V-1.3B} (Prompt~\#0, middle frame). Stateless zeroing at 65\% skip (*16-step schedule, 832$\times$480) completely destroys scene structure (8.92~dB PSNR, 0.19 SSIM). At 50 steps with dense 5+5 bookends, Delta 20\% preserves global layout (0.942 cosine, 15.45~dB) but runs 0.82$\times$ slower than dense, while Delta 60\%--70\% turns FLOP-positive (1.04$\times$--1.12$\times$) at the cost of visible geometric and pixel drift (10.68--11.98~dB).}
+  \label{fig:visual_comp}
+\end{figure*}
+
 \paragraph{Synthetic benchmark caveat.}
 Earlier in our Phase~0 sprint, a synthetic spatiotemporal generator with explicit negative bias ($b_1=-2.85$, yielding 82.6\% near-zero activations) passed all five GO gates ($<5\%$ error at 70\% skip, $>29$~dB CFG PSNR). Real Wan~2.1-1.3B falsified that assumption immediately. We emphasize that sparsity papers must falsify on \emph{real checkpoint activations} before investing in full kernel stacks.
 
