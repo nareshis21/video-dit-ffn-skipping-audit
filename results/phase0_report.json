@@ -1,0 +1,153 @@
+{
+  "mode": "synthetic",
+  "N": 4096,
+  "D": 512,
+  "F": 2048,
+  "stage1": {
+    "results": {
+      "Global (G=1)": {
+        "50%": 0.4561,
+        "60%": 0.5201,
+        "70%": 0.547
+      },
+      "3D Grid M~256": {
+        "50%": 0.0213,
+        "60%": 0.0244,
+        "70%": 0.0263
+      },
+      "3D Grid M~512": {
+        "50%": 0.0229,
+        "60%": 0.0308,
+        "70%": 0.0438
+      },
+      "3D Grid M~1024": {
+        "50%": 0.0295,
+        "60%": 0.0654,
+        "70%": 0.1045
+      },
+      "3D Grid M~2048": {
+        "50%": 0.1662,
+        "60%": 0.3542,
+        "70%": 0.4223
+      },
+      "k-Means G=16": {
+        "50%": 0.0211,
+        "60%": 0.0242,
+        "70%": 0.0257
+      },
+      "k-Means G=32": {
+        "50%": 0.0207,
+        "60%": 0.0239,
+        "70%": 0.0254
+      }
+    },
+    "pass": true
+  },
+  "stage2": {
+    "step_errors": [
+      [
+        0,
+        0.03632736578583717
+      ],
+      [
+        5,
+        0.03693005442619324
+      ],
+      [
+        10,
+        0.037970270961523056
+      ],
+      [
+        20,
+        0.04364536330103874
+      ],
+      [
+        30,
+        0.05677890032529831
+      ],
+      [
+        40,
+        0.07453291863203049
+      ],
+      [
+        45,
+        0.08649434894323349
+      ],
+      [
+        49,
+        0.0934346616268158
+      ]
+    ],
+    "mean_reuse_recall": 0.9999228204999652,
+    "pass": true
+  },
+  "stage3": {
+    "results": {
+      "anchor_2pct": {
+        "recall": 0.9863,
+        "flop_overhead_pct": 1.0
+      },
+      "anchor_3pct": {
+        "recall": 0.9855,
+        "flop_overhead_pct": 1.5
+      },
+      "anchor_5pct": {
+        "recall": 0.9856,
+        "flop_overhead_pct": 2.5
+      },
+      "anchor_10pct": {
+        "recall": 0.9888,
+        "flop_overhead_pct": 5.0
+      },
+      "svd_r128": {
+        "recall": 1.0,
+        "flop_overhead_pct": 15.62
+      }
+    },
+    "pass": true
+  },
+  "stage4": {
+    "results": {
+      "CFG Unaligned (raw)": {
+        "cfg_psnr_db": 28.39,
+        "cfg_rel_l2": 0.155
+      },
+      "CFG Aligned (raw)": {
+        "cfg_psnr_db": 29.18,
+        "cfg_rel_l2": 0.1415
+      },
+      "CFG Aligned + MeanBias": {
+        "cfg_psnr_db": 28.33,
+        "cfg_rel_l2": 0.1562
+      },
+      "CFG Aligned + NormRescale": {
+        "cfg_psnr_db": 29.18,
+        "cfg_rel_l2": 0.1416
+      },
+      "CFG Aligned + Both": {
+        "cfg_psnr_db": 28.33,
+        "cfg_rel_l2": 0.1562
+      }
+    },
+    "mckp_widths": [
+      768,
+      640,
+      640,
+      640,
+      512
+    ],
+    "pass": true
+  },
+  "stage5": {
+    "name": "Wan2.1-1.3B 480p (70% skip)",
+    "dense_ms": 66.21955159505208,
+    "naive3d_ms": 43.94288024902344,
+    "triton_ms": 21.549442545572916,
+    "triton_speedup": 3.072912510614161,
+    "e2e_ms": 24.275557454427084,
+    "e2e_speedup": 2.727828257677179,
+    "saved_hbm_rw_gb": 1.98180864,
+    "pass": true
+  },
+  "verdict": "FULL GO"
+}

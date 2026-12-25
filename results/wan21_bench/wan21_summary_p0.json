@@ -1,0 +1,167 @@
+{
+  "model_dir": "C:\\Users\\nares\\ICML\\model\\Wan2.1-T2V-1.3B-Diffusers",
+  "prompt_idx": 0,
+  "prompt": "Cinematic slow-motion tracking shot of two cybernetic samurai clashing katanas on a neon-lit pagoda roof in torrential rain, bright blue and orange sparks erupting at the point of blade impact, water droplets suspended in mid-air, dynamic camera circling around the combatants, 4k high dynamic range.",
+  "height": 480,
+  "width": 832,
+  "frames": 21,
+  "steps": 16,
+  "guidance": 5.0,
+  "seed": 42,
+  "phase0_real": {
+    "video_shape": [
+      832,
+      480,
+      21
+    ],
+    "grid_thw": [
+      6,
+      30,
+      52
+    ],
+    "num_tokens": 9360,
+    "elem_gelu_near_zero": 0.1734,
+    "neg_lobe_fraction": 0.6805,
+    "stage1": {
+      "Global (G=1)": {
+        "50%": 0.4672,
+        "60%": 0.5408,
+        "65%": 0.5834,
+        "70%": 0.6154
+      },
+      "3D Grid M~256": {
+        "50%": 0.4401,
+        "60%": 0.5124,
+        "65%": 0.5546,
+        "70%": 0.5867
+      },
+      "3D Grid M~512": {
+        "50%": 0.449,
+        "60%": 0.5215,
+        "65%": 0.5634,
+        "70%": 0.5955
+      },
+      "3D Grid M~1024": {
+        "50%": 0.4542,
+        "60%": 0.5266,
+        "65%": 0.5686,
+        "70%": 0.601
+      },
+      "3D Grid M~2048": {
+        "50%": 0.4591,
+        "60%": 0.5313,
+        "65%": 0.5734,
+        "70%": 0.6057
+      },
+      "k-Means G=16": {
+        "50%": 0.4272,
+        "60%": 0.4982,
+        "65%": 0.5392,
+        "70%": 0.5703
+      }
+    },
+    "stage2": {
+      "step_l2": {
+        "0": 0.543,
+        "4": 0.5825,
+        "8": 0.5955,
+        "12": 0.6062,
+        "15": 0.5822
+      },
+      "reuse_energy_recall": 0.9946,
+      "reuse_jaccard": 0.8631
+    },
+    "stage3": {
+      "anchor_2%": 0.9011,
+      "anchor_3%": 0.9249,
+      "anchor_5%": 0.9372,
+      "anchor_10%": 0.9656,
+      "svd_r128": 0.858
+    },
+    "stage4_comp_60pct": {
+      "raw_zero": 0.5476,
+      "mean_bias": 0.4654,
+      "norm_rescale": 0.5312,
+      "both": 0.464
+    },
+    "mckp60_distortion": 74.9465,
+    "mckp60_uniform_distortion": 77.0137,
+    "mckp60_bin_mean_widths": [
+      3243,
+      3844,
+      3763,
+      3695,
+      3375
+    ]
+  },
+  "generation_benchmark": {
+    "dense": {
+      "denoiser_s": 73.2370859375,
+      "ffn_s": 17.47955376434326,
+      "non_ffn_s": 55.75753217315674,
+      "ffn_wall_share": 0.23867079827916948,
+      "ms_per_step": 4577.31787109375,
+      "peak_vram_gb": 3.3473536,
+      "vae_decode_s": 20.49
+    },
+    "sparse": [
+      {
+        "label": "Sparse 40% (MCKP+MeanBias)",
+        "skip_ratio": 0.4,
+        "timing": {
+          "denoiser_s": 70.350765625,
+          "ffn_s": 15.277700055599214,
+          "non_ffn_s": 55.07306556940079,
+          "ffn_wall_share": 0.2171646594016611,
+          "ms_per_step": 4396.9228515625,
+          "peak_vram_gb": 4.24424448
+        },
+        "ffn_speedup": 1.144,
+        "denoiser_speedup_dense_sa": 1.041,
+        "denoiser_speedup_proj_90sa": 1.069,
+        "e2e_speedup_dense_sa": 1.032,
+        "latent_cosine": 0.6376,
+        "psnr_db": 9.34,
+        "ssim": 0.2298
+      },
+      {
+        "label": "Sparse 50% (MCKP+MeanBias)",
+        "skip_ratio": 0.5,
+        "timing": {
+          "denoiser_s": 65.157890625,
+          "ffn_s": 10.151952810764312,
+          "non_ffn_s": 55.005937814235686,
+          "ffn_wall_share": 0.1558054245370119,
+          "ms_per_step": 4072.3681640625,
+          "peak_vram_gb": 4.072974336
+        },
+        "ffn_speedup": 1.722,
+        "denoiser_speedup_dense_sa": 1.124,
+        "denoiser_speedup_proj_90sa": 1.276,
+        "e2e_speedup_dense_sa": 1.094,
+        "latent_cosine": 0.3679,
+        "psnr_db": 8.57,
+        "ssim": 0.1946
+      },
+      {
+        "label": "Sparse 65% (MCKP+MeanBias)",
+        "skip_ratio": 0.65,
+        "timing": {
+          "denoiser_s": 62.55730859375,
+          "ffn_s": 7.601230820655823,
+          "non_ffn_s": 54.95607777309418,
+          "ffn_wall_share": 0.12150827763416998,
+          "ms_per_step": 3909.831787109375,
+          "peak_vram_gb": 4.067837952
+        },
+        "ffn_speedup": 2.3,
+        "denoiser_speedup_dense_sa": 1.171,
+        "denoiser_speedup_proj_90sa": 1.411,
+        "e2e_speedup_dense_sa": 1.129,
+        "latent_cosine": 0.271,
+        "psnr_db": 8.92,
+        "ssim": 0.1895
+      }
+    ]
+  }
+}

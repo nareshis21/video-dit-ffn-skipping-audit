@@ -1,0 +1,515 @@
+{
+  "model_target": "Wan-AI/Wan2.1-T2V-1.3B",
+  "default_negative_prompt": "Bright tones, overexposed, static, blurred details, worst quality, low quality, artifacts, glitch, low resolution, warped hands, distorted anatomy, jitter, flicker",
+  "categories": [
+    "Kinetic Action & Martial Arts",
+    "Extreme Sports, Vehicles & High-Velocity Physics",
+    "Cosmic, Celestial & Astraphysics",
+    "Fluid Dynamics, Oceans & Atmospheric Fury",
+    "Sci-Fi, Cybernetics & Futuristic Machinery",
+    "Cinematic Wildlife & Organic Motion"
+  ],
+  "prompts": [
+    {
+      "id": 1,
+      "category": "Kinetic Action & Martial Arts",
+      "prompt": "Cinematic slow-motion tracking shot of two cybernetic samurai clashing katanas on a neon-lit pagoda roof in torrential rain, bright blue and orange sparks erupting at the point of blade impact, water droplets suspended in mid-air, dynamic camera circling around the combatants, 4k high dynamic range."
+    },
+    {
+      "id": 2,
+      "category": "Kinetic Action & Martial Arts",
+      "prompt": "An agile female martial artist in black silk robes executing a 540-degree whirlwind kick in mid-air, shattering an incoming crystalline projectile into thousands of luminous refractile shards, temple courtyard bathed in moonlight, slow-motion fluid physics."
+    },
+    {
+      "id": 3,
+      "category": "Kinetic Action & Martial Arts",
+      "prompt": "Close-up action shot of a boxer throwing a thunderous right cross counter in slow motion, facial skin rippling upon impact, sweat particles spraying in golden arena floodlights, shallow depth of field, dramatic cinematic composition."
+    },
+    {
+      "id": 4,
+      "category": "Kinetic Action & Martial Arts",
+      "prompt": "A cloaked rogue sprint-sliding beneath a swinging spiked iron pendulum inside an ancient clocktower, cogs and massive gears churning in the background with steam vents hissing, dust particles catching shafts of amber sunbeams."
+    },
+    {
+      "id": 5,
+      "category": "Kinetic Action & Martial Arts",
+      "prompt": "Dynamic low-angle tracking shot of a parkour traceur vaulting over a high urban ledge, performing a double front flip, and landing smoothly on a wet asphalt rooftop, neon reflections rippling across puddles, handheld camera motion."
+    },
+    {
+      "id": 6,
+      "category": "Kinetic Action & Martial Arts",
+      "prompt": "Two kung fu masters sparring on swaying bamboo stalks high above a misty mountain gorge, their feet barely touching the bending green canes, morning wind rustling bamboo leaves, graceful fluid gravity-defying choreography."
+    },
+    {
+      "id": 7,
+      "category": "Kinetic Action & Martial Arts",
+      "prompt": "A futuristic supersoldier drawing dual plasma daggers, deflecting high-velocity kinetic railgun rounds with swift angular parries, electric arc discharges illuminating the dark industrial corridor."
+    },
+    {
+      "id": 8,
+      "category": "Kinetic Action & Martial Arts",
+      "prompt": "Medieval knight in battle-damaged plate armor swinging a heavy broadsword in a 360-degree cleave, blade cutting through dense mist and throwing sparks off a stone pillar, mud splashing from under heavy iron sabatons."
+    },
+    {
+      "id": 9,
+      "category": "Kinetic Action & Martial Arts",
+      "prompt": "A stealth operative performing a wall-run along a glass skyscraper exterior, leaping into a backwards backflip while detonating an EMP charge, city skyline glowing below at dusk."
+    },
+    {
+      "id": 10,
+      "category": "Kinetic Action & Martial Arts",
+      "prompt": "Intense duel between an elemental fire bender and water bender in a narrow canyon, swirling vortex of flame meeting a spiraling column of river water, massive billowing steam cloud expanding outward with shockwave ripples."
+    },
+    {
+      "id": 11,
+      "category": "Kinetic Action & Martial Arts",
+      "prompt": "A masked ninja throwing eight shurikens in rapid succession while flipping backwards off a stone wall, camera follows the spiraling trajectories of the metallic stars as they slice through falling autumn cherry blossoms."
+    },
+    {
+      "id": 12,
+      "category": "Kinetic Action & Martial Arts",
+      "prompt": "Viking warrior leaping forward with dual bearded axes, crashing down onto a frost-covered battlefield, ice crystals shattering and exploding into the air in hyper-detailed slow motion, breath steaming in subzero dawn."
+    },
+    {
+      "id": 13,
+      "category": "Kinetic Action & Martial Arts",
+      "prompt": "A high-speed motorcycle chase through a crowded neon alleyway, rider leaning dangerously low on sharp turns, scraping footpeg causing a trail of orange sparks across wet cobblestones."
+    },
+    {
+      "id": 14,
+      "category": "Kinetic Action & Martial Arts",
+      "prompt": "An acrobatic capoeira master performing a fluid ginga and sweeping crescent kick on a tropical beach at sunset, sand particles kicked up forming an illuminated golden arc against the ocean waves."
+    },
+    {
+      "id": 15,
+      "category": "Kinetic Action & Martial Arts",
+      "prompt": "A telekinetic sorceress levitating dozens of medieval weapons around her, suddenly launching them forward in a supersonic barrage, atmospheric cone distortions forming around the blade tips."
+    },
+    {
+      "id": 16,
+      "category": "Kinetic Action & Martial Arts",
+      "prompt": "A gladiator executing an overhead shield bash against an armored opponent in the Colosseum, wooden arena dust and sweat exploding outward in high-speed 1000fps capture."
+    },
+    {
+      "id": 17,
+      "category": "Kinetic Action & Martial Arts",
+      "prompt": "A futuristic cyborg assassin performing a high-velocity dash, leaving behind after-image optical artifacts as mechanical joints hiss with pneumatic steam vents, camera dollying back."
+    },
+    {
+      "id": 18,
+      "category": "Extreme Sports, Vehicles & High-Velocity Physics",
+      "prompt": "Cinematic low-angle camera tracking a midnight-black hypercar initiating a high-speed power drift around a mountain hairpin curve, glowing red brake calipers, volumetric white tire smoke billowing across the asphalt, headlights piercing mountain mist."
+    },
+    {
+      "id": 19,
+      "category": "Extreme Sports, Vehicles & High-Velocity Physics",
+      "prompt": "First-person wingsuit flyer soaring inches above a jagged snow-capped alpine ridge at 140 mph, aerodynamic air vortices visible on wingtips, breathtaking panoramic mountain abyss unfolding below."
+    },
+    {
+      "id": 20,
+      "category": "Extreme Sports, Vehicles & High-Velocity Physics",
+      "prompt": "Formula 1 race car blistering down the Monaco straight in heavy rain, rooster tails of water spray shooting 20 feet into the air, intermediate rain tires slicing through puddles with aquaplaning physics, intense motion blur."
+    },
+    {
+      "id": 21,
+      "category": "Extreme Sports, Vehicles & High-Velocity Physics",
+      "prompt": "Big-wave surfer carving down the emerald face of a colossal 70-foot Nazaré wave, immense churning foam barrel collapsing behind with thunderous spray, sunlight refracting through the translucent wave crest."
+    },
+    {
+      "id": 22,
+      "category": "Extreme Sports, Vehicles & High-Velocity Physics",
+      "prompt": "Freeride mountain biker launching off a 40-foot dirt cliff, performing an inverted suicide no-hander trick in mid-air, pine forest canopy below, golden sunset backlighting dust kicked off rear tire."
+    },
+    {
+      "id": 23,
+      "category": "Extreme Sports, Vehicles & High-Velocity Physics",
+      "prompt": "Rally car executing a pendulum Scandinavian flick on a narrow gravel forest road, rear wheels kicking up a violent rooster tail of rocks and dirt, camera panning rapidly with the vehicle."
+    },
+    {
+      "id": 24,
+      "category": "Extreme Sports, Vehicles & High-Velocity Physics",
+      "prompt": "Olympic speed skater rounding a high-speed short track corner at full lean, blade carving deeply into the mirror-like ice surface, microscopic ice shavings spraying toward the lens."
+    },
+    {
+      "id": 25,
+      "category": "Extreme Sports, Vehicles & High-Velocity Physics",
+      "prompt": "Motocross rider clearing a massive triple jump during a stadium supercross event, pyrotechnic flame cannons exploding in the background, crowd roaring beneath intense floodlights."
+    },
+    {
+      "id": 26,
+      "category": "Extreme Sports, Vehicles & High-Velocity Physics",
+      "prompt": "High-speed train maglev bullet speeding through a futuristic cyberpunk city at 600 km/h, rain streaking horizontally across aerodynamic tinted windows, neon billboards reflecting in high gloss."
+    },
+    {
+      "id": 27,
+      "category": "Extreme Sports, Vehicles & High-Velocity Physics",
+      "prompt": "Skateboarder landing a crisp hardflip down a ten-stair concrete set at urban skateplaza, urethane wheels slapping the ground with realistic shock absorption physics, fisheye lens perspective."
+    },
+    {
+      "id": 28,
+      "category": "Extreme Sports, Vehicles & High-Velocity Physics",
+      "prompt": "Off-road trophy truck rocketing over towering sand dunes in the Sahara desert at dusk, massive suspension travel soaking up dunes, golden sand roosting high into the orange sky."
+    },
+    {
+      "id": 29,
+      "category": "Extreme Sports, Vehicles & High-Velocity Physics",
+      "prompt": "Super-G alpine skier hurtling down an icy Olympic course at 85 mph, tucking low into turns with edges biting the hardpack, blue course dye lines flashing beneath skis."
+    },
+    {
+      "id": 30,
+      "category": "Extreme Sports, Vehicles & High-Velocity Physics",
+      "prompt": "Hydrofoil racing catamaran skimming entirely above choppy turquoise ocean water, twin carbon-fiber hulls canted in high winds, spray shearing off ultra-thin foils."
+    },
+    {
+      "id": 31,
+      "category": "Extreme Sports, Vehicles & High-Velocity Physics",
+      "prompt": "FPV racing drone performing complex aerobatic rolls and split-S dives through an abandoned brutalist power plant, concrete pillars flashing past in millisecond proximity."
+    },
+    {
+      "id": 32,
+      "category": "Extreme Sports, Vehicles & High-Velocity Physics",
+      "prompt": "Pro BMX rider executing an air flair tailwhip on a massive skate bowl transition, helmet camera capturing rapid gyroscopic rotation against clear blue summer sky."
+    },
+    {
+      "id": 33,
+      "category": "Extreme Sports, Vehicles & High-Velocity Physics",
+      "prompt": "Speedboat racing through a narrow mangrove swamp channel, massive twin rooster tails churning turbid water, green canopy reflecting on glass-smooth river surface."
+    },
+    {
+      "id": 34,
+      "category": "Extreme Sports, Vehicles & High-Velocity Physics",
+      "prompt": "A retro muscle car performing a stationary tire burnout on a drag strip, thick white tire smoke engulfing the chassis before launching forward with wheelie bar torque lifting front wheels."
+    },
+    {
+      "id": 35,
+      "category": "Cosmic, Celestial & Astraphysics",
+      "prompt": "Photorealistic 3D space camera orbiting a supermassive rotating Kerr black hole, glowing orange-gold accretion disk swirling at relativistic speeds, gravitational lensing warping background starlight into concentric Einstein rings."
+    },
+    {
+      "id": 36,
+      "category": "Cosmic, Celestial & Astraphysics",
+      "prompt": "A massive stellar core collapse supernova, hyper-dense shockwave tearing outward through incandescent plasma filaments, emerald and violet emission nebulae blooming across deep space."
+    },
+    {
+      "id": 37,
+      "category": "Cosmic, Celestial & Astraphysics",
+      "prompt": "Close-up cinematic flyby of the surface of the Sun, colossal coronal mass ejection looping millions of miles into space along magnetic flux tubes, roiling convective solar granules."
+    },
+    {
+      "id": 38,
+      "category": "Cosmic, Celestial & Astraphysics",
+      "prompt": "A kilometer-wide metallic asteroid entering the upper atmosphere of an alien gas giant, friction heating the rock to incandescent white, burning plasma tail slicing through purple storm clouds."
+    },
+    {
+      "id": 39,
+      "category": "Cosmic, Celestial & Astraphysics",
+      "prompt": "Spaceship cruising at sub-light speed through Saturn's rings, millions of individual tumbling ice boulders glistening under distant sunlight, planet's banded atmosphere looming huge above."
+    },
+    {
+      "id": 40,
+      "category": "Cosmic, Celestial & Astraphysics",
+      "prompt": "A binary pulsar system whipping around each other in extreme relativistic orbit, twin gamma-ray beams sweeping across space like cosmic lighthouses, gravitational wave ripples distorting space-time."
+    },
+    {
+      "id": 41,
+      "category": "Cosmic, Celestial & Astraphysics",
+      "prompt": "Stunning time-lapse of the James Webb Space Telescope unfolding its golden hexagonal beryllium mirrors against the dark backdrop of the second Lagrange point, Earth and Moon distant pearls."
+    },
+    {
+      "id": 42,
+      "category": "Cosmic, Celestial & Astraphysics",
+      "prompt": "Interstellar comet sweeping past a blue supergiant star, solar radiation pressure blowing back a majestic dual ion tail of neon cyan and dust tail of luminous amber."
+    },
+    {
+      "id": 43,
+      "category": "Cosmic, Celestial & Astraphysics",
+      "prompt": "A terrestrial exoplanet undergoing orbital tidally-locked sunrise, atmosphere illuminating in thin razor-sharp blue crescent ring, red dwarf star cresting the planetary limb."
+    },
+    {
+      "id": 44,
+      "category": "Cosmic, Celestial & Astraphysics",
+      "prompt": "Space probe descending through the liquid methane rain and orange nitrogen smog of Titan, revealing reflective black hydrocarbon lakes and jagged water-ice shores."
+    },
+    {
+      "id": 45,
+      "category": "Cosmic, Celestial & Astraphysics",
+      "prompt": "Hypnotic flight through the glowing Pillars of Creation inside the Eagle Nebula, towering columns of interstellar hydrogen gas and dark dust illuminated by ultraviolet light from newborn stars."
+    },
+    {
+      "id": 46,
+      "category": "Cosmic, Celestial & Astraphysics",
+      "prompt": "Collision of two spiral galaxies, billion-year dance captured in smooth fluid-like gravitational disruption, tidal tails of billions of stars stretching across the cosmic void."
+    },
+    {
+      "id": 47,
+      "category": "Cosmic, Celestial & Astraphysics",
+      "prompt": "Space elevator ascending from planetary surface into geostationary orbit, carbon nanotube tether vibrating subtly, planetary curvature and atmospheric layers unfolding below."
+    },
+    {
+      "id": 48,
+      "category": "Cosmic, Celestial & Astraphysics",
+      "prompt": "A neutron star collision kilonova explosion, radioactive synthesis of gold and platinum blasting outward, brilliant flash of optical light fading into infrared luminescence."
+    },
+    {
+      "id": 49,
+      "category": "Cosmic, Celestial & Astraphysics",
+      "prompt": "Astronaut on spacewalk outside an orbital observatory, helmet visor reflecting the vivid auroral oval green rings dancing across Earth's northern hemisphere, zero-gravity tether floating."
+    },
+    {
+      "id": 50,
+      "category": "Cosmic, Celestial & Astraphysics",
+      "prompt": "A rogue planet drifting through deep interstellar space, dark cracked frozen crust lit only by the faint silver glimmer of the Milky Way core, silent and monolithic."
+    },
+    {
+      "id": 51,
+      "category": "Cosmic, Celestial & Astraphysics",
+      "prompt": "Futuristic warp drive jump effect, stars streaking from points of light into elongated rainbow relativistic lines, spacetime contracting in front and expanding behind."
+    },
+    {
+      "id": 52,
+      "category": "Fluid Dynamics, Oceans & Atmospheric Fury",
+      "prompt": "High-speed macro cinematography at 2000fps of a single crystal-clear water droplet falling into a calm pool, perfect Worthington jet erupting upward, crown splash forming with microscopic satellite drops."
+    },
+    {
+      "id": 53,
+      "category": "Fluid Dynamics, Oceans & Atmospheric Fury",
+      "prompt": "Subsurface camera tracking a swarm of bioluminescent deep-sea jellyfish pulsing synchronously in abyssal darkness, electric blue and neon magenta photophores glowing along translucent frills."
+    },
+    {
+      "id": 54,
+      "category": "Fluid Dynamics, Oceans & Atmospheric Fury",
+      "prompt": "Volcanic pyroclastic flow roaring down a tropical mountain slope, turbulent billows of grey ash, superheated gas, and glowing red incandescent magma bombs tumbling into the ocean."
+    },
+    {
+      "id": 55,
+      "category": "Fluid Dynamics, Oceans & Atmospheric Fury",
+      "prompt": "Supercell thunderstorm rotating across the Great Plains at golden hour, massive striated mesocyclone cloud structure churning slowly, violent lightning bolts branching within the anvil."
+    },
+    {
+      "id": 56,
+      "category": "Fluid Dynamics, Oceans & Atmospheric Fury",
+      "prompt": "Supersonic jet cutting through a humid cloud layer, Prandtl-Glauert singularity condensation cone snapping around the fuselage, shockwaves visibly rippling the vapor."
+    },
+    {
+      "id": 57,
+      "category": "Fluid Dynamics, Oceans & Atmospheric Fury",
+      "prompt": "Massive glacial calving event in Antarctica, a 200-foot ice cliff collapsing into the turquoise sea, towering splash wave rising and rolling thunder echo echoing across fjord."
+    },
+    {
+      "id": 58,
+      "category": "Fluid Dynamics, Oceans & Atmospheric Fury",
+      "prompt": "Ferrofluid magnetic sculpture dance, jet-black magnetic liquid morphing into sharp organic spikes and geometric helical patterns under pulsating magnetic field, glossy oil sheen."
+    },
+    {
+      "id": 59,
+      "category": "Fluid Dynamics, Oceans & Atmospheric Fury",
+      "prompt": "Underwater vortex ring created by a dolphin traveling through sunlit tropical waters, toroidal bubble ring spinning stably before collapsing into micro-bubbles."
+    },
+    {
+      "id": 60,
+      "category": "Fluid Dynamics, Oceans & Atmospheric Fury",
+      "prompt": "Ink drops in water macro video, vivid crimson, indigo, and gold pigments blooming and unfurling into intricate plume filaments inside a glass aquarium, pure black background."
+    },
+    {
+      "id": 61,
+      "category": "Fluid Dynamics, Oceans & Atmospheric Fury",
+      "prompt": "A colossal sea waterspout twisting from low storm clouds into the ocean, churning sea spray base glowing under eerie green storm twilight, camera tracking steadily."
+    },
+    {
+      "id": 62,
+      "category": "Fluid Dynamics, Oceans & Atmospheric Fury",
+      "prompt": "Molten lava entering the Pacific Ocean in Hawaii, steam explosions tearing through black basalt crust, glowing orange pahoehoe rope textures solidifying into glass sand."
+    },
+    {
+      "id": 63,
+      "category": "Fluid Dynamics, Oceans & Atmospheric Fury",
+      "prompt": "A crystalline frozen waterfall fracturing under sudden thaw, giant icicles detaching and shattering into diamond powder against rocks below, morning sunlight refraction."
+    },
+    {
+      "id": 64,
+      "category": "Fluid Dynamics, Oceans & Atmospheric Fury",
+      "prompt": "Bioluminescent beach shorebreak at night, rolling turquoise glowing waves breaking on dark sand, footstep footprints leaving lingering neon blue phosphorescent impressions."
+    },
+    {
+      "id": 65,
+      "category": "Fluid Dynamics, Oceans & Atmospheric Fury",
+      "prompt": "Thermodynamic convection currents inside a glass beaker of boiling water, Rayleigh-Bénard cells forming intricate hexagonal flow patterns visualized with pearlescent mica flakes."
+    },
+    {
+      "id": 66,
+      "category": "Fluid Dynamics, Oceans & Atmospheric Fury",
+      "prompt": "Extreme dust devil whirlwind tearing through a dry Australian desert salt flat, red dust column spinning rapidly across cracked white ground under harsh midday sun."
+    },
+    {
+      "id": 67,
+      "category": "Fluid Dynamics, Oceans & Atmospheric Fury",
+      "prompt": "An oil spill rainbow thin-film interference pattern expanding across rain puddles, iridescent swirls of peacock blue, magenta, and gold shifting as water ripples gently."
+    },
+    {
+      "id": 68,
+      "category": "Sci-Fi, Cybernetics & Futuristic Machinery",
+      "prompt": "Macro tracking shot along a futuristic robotic fabrication line assembling a bipedal android chassis, hydraulic arms welding titanium bone struts with laser precision, orange spark fountains."
+    },
+    {
+      "id": 69,
+      "category": "Sci-Fi, Cybernetics & Futuristic Machinery",
+      "prompt": "Inside an advanced quantum computing cleanroom, crystalline dilution refrigerator pulsing with blue cherenkov-like light, cryogenic vapor gently spilling over gold-plated copper stages."
+    },
+    {
+      "id": 70,
+      "category": "Sci-Fi, Cybernetics & Futuristic Machinery",
+      "prompt": "A massive 50-foot combat mech deploying from an orbital drop ship in heavy rain, landing on hydraulic shock struts that buckle and rebound with steam venting from exhaust ports."
+    },
+    {
+      "id": 71,
+      "category": "Sci-Fi, Cybernetics & Futuristic Machinery",
+      "prompt": "Holographic tactical map activation in a futuristic submarine bridge, neon green volumetric 3D terrain grid rendering in mid-air, commanding officer manipulating sonar beacons with gesture controls."
+    },
+    {
+      "id": 72,
+      "category": "Sci-Fi, Cybernetics & Futuristic Machinery",
+      "prompt": "A cyberpunk street vendor cooking noodles in a rain-slicked Tokyo alley, pneumatic robotic arms slicing vegetables with blinding speed, neon signage buzzing overhead in purple and teal."
+    },
+    {
+      "id": 73,
+      "category": "Sci-Fi, Cybernetics & Futuristic Machinery",
+      "prompt": "Nanotech swarm reconstruction sequence, a shattered ceramic vase pieced back together seamlessly as millions of glowing micro-particles crawl along crack lines and fuse."
+    },
+    {
+      "id": 74,
+      "category": "Sci-Fi, Cybernetics & Futuristic Machinery",
+      "prompt": "A sleek orbital shuttle docking with a massive rotating wheel space station, RCS thrusters firing short bursts of white hypergolic vapor, Earth revolving silently below."
+    },
+    {
+      "id": 75,
+      "category": "Sci-Fi, Cybernetics & Futuristic Machinery",
+      "prompt": "Close-up of a cybernetic eye implant focusing, mechanical iris apertures dilating and clicking into place with illuminated micro-circuitry glowing behind a sapphire lens."
+    },
+    {
+      "id": 76,
+      "category": "Sci-Fi, Cybernetics & Futuristic Machinery",
+      "prompt": "Autonomous hovercraft scouting an alien crystal desert, repulsor engines distorting the hot air beneath carbon hulls, glass dunes reflecting twin moons."
+    },
+    {
+      "id": 77,
+      "category": "Sci-Fi, Cybernetics & Futuristic Machinery",
+      "prompt": "A high-tech laboratory particle collider ignition, magnetic containment rings accelerating a beam of glowing blue plasma until a blinding relativistic flash illuminates the chamber."
+    },
+    {
+      "id": 78,
+      "category": "Sci-Fi, Cybernetics & Futuristic Machinery",
+      "prompt": "An autonomous drone swarm deploying from a mothership container in mid-air, 500 micro-quadcopters blooming outwards like a flock of silver starlings over a futuristic metropolis."
+    },
+    {
+      "id": 79,
+      "category": "Sci-Fi, Cybernetics & Futuristic Machinery",
+      "prompt": "Steampunk airship soaring through thunderclouds, giant brass propellers churning vapor, exposed copper steam pipes hissing as lightning illuminates the riveted leather envelope."
+    },
+    {
+      "id": 80,
+      "category": "Sci-Fi, Cybernetics & Futuristic Machinery",
+      "prompt": "A synthetic biological humanoid emerging from an amniotic incubation pod, nutrient gel draining rapidly down transparent curved glass, eyes opening with glowing golden irises."
+    },
+    {
+      "id": 81,
+      "category": "Sci-Fi, Cybernetics & Futuristic Machinery",
+      "prompt": "A subterranean geo-thermal drilling rig operating miles beneath Earth's crust, massive tungsten diamond drill head biting into glowing volcanic rock with coolant steam spraying."
+    },
+    {
+      "id": 82,
+      "category": "Sci-Fi, Cybernetics & Futuristic Machinery",
+      "prompt": "Futuristic VR cockpit interface powering up, pilot's neural headband flashing synaptically as heads-up display overlays holographic telemetry directly into visual field."
+    },
+    {
+      "id": 83,
+      "category": "Sci-Fi, Cybernetics & Futuristic Machinery",
+      "prompt": "A repair droid crawling across the exterior solar array of an interplanetary frigate, laser cutter welding a micrometeorite puncture, silent vacuum perspective."
+    },
+    {
+      "id": 84,
+      "category": "Sci-Fi, Cybernetics & Futuristic Machinery",
+      "prompt": "A post-apocalyptic scavenger repairing an overgrown nuclear reactor core, peeling back moss to reveal glowing green fuel rods pulsing inside heavy lead casing."
+    },
+    {
+      "id": 85,
+      "category": "Cinematic Wildlife & Organic Motion",
+      "prompt": "Ultra high-speed phantom camera footage at 1000fps of a cheetah sprinting at 70 mph across the Serengeti savannah, spine flexing with elastic biomechanics, claws kicking up golden dry grass."
+    },
+    {
+      "id": 86,
+      "category": "Cinematic Wildlife & Organic Motion",
+      "prompt": "Peregrine falcon executing a terminal velocity stoop dive at 200 mph toward a mountain lake, feathers tightly tucked against aerodynamic body, wind tears streaking from eyes."
+    },
+    {
+      "id": 87,
+      "category": "Cinematic Wildlife & Organic Motion",
+      "prompt": "Humpback whale launching a colossal full breach out of Arctic waters beneath the emerald curtain of the Aurora Borealis, water streaming off pleated ventral grooves in slow motion."
+    },
+    {
+      "id": 88,
+      "category": "Cinematic Wildlife & Organic Motion",
+      "prompt": "Macro cinematography of a jewel-like ruby-throated hummingbird hovering before an exotic rainforest orchid, wings beating 80 times per second in motion blur, tiny iridescent feathers shimmering."
+    },
+    {
+      "id": 89,
+      "category": "Cinematic Wildlife & Organic Motion",
+      "prompt": "A pack of arctic wolves hunting across pack ice during a raging blizzard, white coats rimed with frost, powerful muscular strides carving through fresh powder snow."
+    },
+    {
+      "id": 90,
+      "category": "Cinematic Wildlife & Organic Motion",
+      "prompt": "Great white shark breaching clear out of the water at Seal Island in South Africa, jaws agape in majestic predatory leap, millions of ocean spray droplets frozen in sunlight."
+    },
+    {
+      "id": 91,
+      "category": "Cinematic Wildlife & Organic Motion",
+      "prompt": "A chameleon tongue projection captured at 3000fps, elastic collagen mechanism firing tongue out twice its body length to grasp a cricket from a jungle vine with hydraulic suction."
+    },
+    {
+      "id": 92,
+      "category": "Cinematic Wildlife & Organic Motion",
+      "prompt": "Monarch butterfly migration swarm rising from an oyamel fir forest in Mexico, tens of thousands of orange and black wings fluttering in unison, shafts of sunbeams breaking through forest mist."
+    },
+    {
+      "id": 93,
+      "category": "Cinematic Wildlife & Organic Motion",
+      "prompt": "Snow leopard descending a sheer vertical Himalayan cliff face in a seamless pursuit leap, long thick tail counterbalancing impossible pivots on loose shale rocks."
+    },
+    {
+      "id": 94,
+      "category": "Cinematic Wildlife & Organic Motion",
+      "prompt": "Giant manta ray executing a synchronized barrel roll through a schooling bait ball of silver anchovies, gills filtering seawater, tropical sunbeams dancing on dark ocean floor."
+    },
+    {
+      "id": 95,
+      "category": "Cinematic Wildlife & Organic Motion",
+      "prompt": "A majestic golden eagle soaring through a dramatic alpine cloud canyon, wings adjusting feathers micro-dynamically to thermal updrafts, sharp amber eyes scanning valley floor."
+    },
+    {
+      "id": 96,
+      "category": "Cinematic Wildlife & Organic Motion",
+      "prompt": "Macro time-lapse of a peacock spider performing an elaborate courtship dance, lifting its iridescent fan of electric blue, orange, and purple scales while tapping legs rhythmically."
+    },
+    {
+      "id": 97,
+      "category": "Cinematic Wildlife & Organic Motion",
+      "prompt": "A pod of spinner dolphins executing triple spinning leaps above a calm morning sea, ocean droplets creating rings of light as their sleek grey bodies twist in mid-air."
+    },
+    {
+      "id": 98,
+      "category": "Cinematic Wildlife & Organic Motion",
+      "prompt": "Grizzly bear standing in a roaring Alaskan river waterfall, snatching an airborne sockeye salmon directly out of the frothing current with razor-sharp claws in slow motion."
+    },
+    {
+      "id": 99,
+      "category": "Cinematic Wildlife & Organic Motion",
+      "prompt": "A mystical mythical dragon taking flight from a jagged volcanic peak at twilight, colossal leathery wings displacing clouds, fiery breath curling from nostrils, cinematic fantasy scale."
+    },
+    {
+      "id": 100,
+      "category": "Cinematic Wildlife & Organic Motion",
+      "prompt": "Macro shot of a green tree python uncoiling smoothly from a rain-drenched jungle branch, emerald scales catching rim light from dappled rainforest sun, tongue flicking tasting the air."
+    }
+  ]
+}
+

@@ -1,0 +1,60 @@
+{
+  "config": {
+    "width": 416,
+    "height": 240,
+    "frames": 17,
+    "steps": 50,
+    "bookend_dense": 5
+  },
+  "dense": {
+    "denoiser_s": 29.07672265625,
+    "ffn_s": 11.851634389400482,
+    "ffn_refresh_ms_per_step": 237.03268778800964,
+    "ffn_delta_ms_per_step": 0.0,
+    "n_refresh_steps": 50,
+    "n_delta_steps": 0,
+    "drift_l15": {
+      "10": 0.4554975628852844,
+      "25": 0.22850874066352844,
+      "40": 0.15878131985664368
+    }
+  },
+  "runs": [
+    {
+      "label": "50-step Delta 20% BF16",
+      "skip_ratio": 0.2,
+      "ffn_speedup": 0.822,
+      "delta_step_speedup": 0.67,
+      "latent_cosine": 0.9421,
+      "psnr_db": 15.45,
+      "ssim": 0.5997
+    },
+    {
+      "label": "50-step Delta 40% BF16",
+      "skip_ratio": 0.4,
+      "ffn_speedup": 0.905,
+      "delta_step_speedup": 0.827,
+      "latent_cosine": 0.8781,
+      "psnr_db": 13.09,
+      "ssim": 0.4186
+    },
+    {
+      "label": "50-step Delta 60% BF16",
+      "skip_ratio": 0.6,
+      "ffn_speedup": 1.041,
+      "delta_step_speedup": 1.187,
+      "latent_cosine": 0.7838,
+      "psnr_db": 10.68,
+      "ssim": 0.3022
+    },
+    {
+      "label": "50-step Delta 70% BF16",
+      "skip_ratio": 0.7,
+      "ffn_speedup": 1.118,
+      "delta_step_speedup": 1.483,
+      "latent_cosine": 0.8296,
+      "psnr_db": 11.98,
+      "ssim": 0.3252
+    }
+  ]
+}

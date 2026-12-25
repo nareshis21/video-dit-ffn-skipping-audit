@@ -1,0 +1,76 @@
+{
+  "layer_idx": 15,
+  "train_prompts": [
+    0,
+    1,
+    2
+  ],
+  "heldout_prompt": 3,
+  "results": [
+    {
+      "elem_sparsity": 0.1526823714375496,
+      "dense_student_l2": 0.003166802751366049,
+      "skip_50pct_l2": 0.5312021374702454,
+      "skip_60pct_l2": 0.5967717915773392,
+      "skip_70pct_l2": 0.6675987541675568,
+      "skip_80pct_l2": 0.7472799271345139,
+      "label": "Frozen GELU (unmodified)"
+    },
+    {
+      "elem_sparsity": 0.6826380044221878,
+      "dense_student_l2": 0.2149922400712967,
+      "skip_50pct_l2": 0.3795246109366417,
+      "skip_60pct_l2": 0.44917384535074234,
+      "skip_70pct_l2": 0.5301794186234474,
+      "skip_80pct_l2": 0.6274259984493256,
+      "label": "Shifted-ReLU (lr=1e-4, l1=0)",
+      "init_tau": 0.0,
+      "l1_lambda": 0.0,
+      "train_s": 17.9,
+      "mean_tau": -0.008,
+      "final_train_l2": 0.1452
+    },
+    {
+      "elem_sparsity": 0.6838310211896896,
+      "dense_student_l2": 0.21504605561494827,
+      "skip_50pct_l2": 0.3790900632739067,
+      "skip_60pct_l2": 0.4485197737812996,
+      "skip_70pct_l2": 0.5294850543141365,
+      "skip_80pct_l2": 0.6265044063329697,
+      "label": "Shifted-ReLU (lr=1e-4, l1=0.01)",
+      "init_tau": 0.0,
+      "l1_lambda": 0.01,
+      "train_s": 17.8,
+      "mean_tau": -0.0079,
+      "final_train_l2": 0.1457
+    },
+    {
+      "elem_sparsity": 0.6957669109106064,
+      "dense_student_l2": 0.2158624529838562,
+      "skip_50pct_l2": 0.3733005076646805,
+      "skip_60pct_l2": 0.44167739152908325,
+      "skip_70pct_l2": 0.5212128832936287,
+      "skip_80pct_l2": 0.6179749667644501,
+      "label": "Shifted-ReLU (lr=1e-4, l1=0.05)",
+      "init_tau": 0.05,
+      "l1_lambda": 0.05,
+      "train_s": 17.8,
+      "mean_tau": 0.037,
+      "final_train_l2": 0.144
+    },
+    {
+      "elem_sparsity": 0.708042785525322,
+      "dense_student_l2": 0.21835648640990257,
+      "skip_50pct_l2": 0.36929645389318466,
+      "skip_60pct_l2": 0.43600035458803177,
+      "skip_70pct_l2": 0.5145323798060417,
+      "skip_80pct_l2": 0.610762745141983,
+      "label": "Shifted-ReLU (lr=1e-4, l1=0.10)",
+      "init_tau": 0.1,
+      "l1_lambda": 0.1,
+      "train_s": 17.8,
+      "mean_tau": 0.0817,
+      "final_train_l2": 0.144
+    }
+  ]
+}

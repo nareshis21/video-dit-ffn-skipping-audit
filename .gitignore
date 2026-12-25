@@ -1,0 +1,37 @@
+# Large binary weights / embeddings (GitHub 100 MB limit)
+*.pt
+*.pth
+*.safetensors
+*.bin
+
+# Generated video artifacts (keep PNG comparison grids & JSON summaries)
+*.mp4
+*.gif
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+
+# LaTeX build intermediates (keep main.tex, references.bib, figures/*.pdf, and main.pdf)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.toc
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

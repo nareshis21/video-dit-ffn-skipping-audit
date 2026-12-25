@@ -1,0 +1,90 @@
+{
+  "prompt": "Cinematic slow-motion tracking shot of two cybernetic samurai clashing katanas on a neon-lit pagoda roof in torrential rain, bright blue and orange sparks erupting at the point of blade impact, water droplets suspended in mid-air, dynamic camera circling around the combatants, 4k high dynamic range.",
+  "video_shape": [
+    416,
+    240,
+    17
+  ],
+  "steps": 30,
+  "refresh_interval": 2,
+  "cache_comparison_cfg_b2": {
+    "chipmunk_bf16_gb": 2.472444,
+    "ours_bf16_gb": 0.718848,
+    "ours_int8_gb": 0.359892,
+    "ratio_bf16": 3.4394531249999996,
+    "ratio_int8": 6.869960988296489
+  },
+  "dense": {
+    "denoiser_s": 17.462986328125,
+    "ffn_s": 7.160979359388351,
+    "ffn_refresh_ms_per_step": 238.6993119796117,
+    "ffn_delta_ms_per_step": 0.0,
+    "num_refresh_steps": 30,
+    "num_delta_steps": 0,
+    "peak_vram_gb": 2.967031296,
+    "cache_gb": 0.0,
+    "vae_decode_s": 3.44
+  },
+  "variants": [
+    {
+      "label": "Delta 70% BF16",
+      "timing": {
+        "denoiser_s": 16.282013671875,
+        "ffn_s": 6.055359693050384,
+        "ffn_refresh_ms_per_step": 244.5141041437785,
+        "ffn_delta_ms_per_step": 159.1765420595805,
+        "num_refresh_steps": 15,
+        "num_delta_steps": 15,
+        "peak_vram_gb": 4.53312256,
+        "cache_gb": 0.718848
+      },
+      "ffn_speedup": 1.183,
+      "delta_step_speedup": 1.5,
+      "denoiser_speedup_dense_sa": 1.073,
+      "denoiser_speedup_proj_90sa": 1.086,
+      "latent_cosine": 0.802,
+      "psnr_db": 11.79,
+      "ssim": 0.254
+    },
+    {
+      "label": "Delta 80% BF16",
+      "timing": {
+        "denoiser_s": 15.7392607421875,
+        "ffn_s": 5.513189482927323,
+        "ffn_refresh_ms_per_step": 245.8566171805064,
+        "ffn_delta_ms_per_step": 121.68934834798178,
+        "num_refresh_steps": 15,
+        "num_delta_steps": 15,
+        "peak_vram_gb": 4.531447296,
+        "cache_gb": 0.718848
+      },
+      "ffn_speedup": 1.299,
+      "delta_step_speedup": 1.962,
+      "denoiser_speedup_dense_sa": 1.11,
+      "denoiser_speedup_proj_90sa": 1.135,
+      "latent_cosine": 0.7323,
+      "psnr_db": 11.33,
+      "ssim": 0.2054
+    },
+    {
+      "label": "Delta 85% BF16",
+      "timing": {
+        "denoiser_s": 15.4898984375,
+        "ffn_s": 5.224039939045906,
+        "ffn_refresh_ms_per_step": 246.04753297170004,
+        "ffn_delta_ms_per_step": 102.22179629802704,
+        "num_refresh_steps": 15,
+        "num_delta_steps": 15,
+        "peak_vram_gb": 4.531447296,
+        "cache_gb": 0.718848
+      },
+      "ffn_speedup": 1.371,
+      "delta_step_speedup": 2.335,
+      "denoiser_speedup_dense_sa": 1.127,
+      "denoiser_speedup_proj_90sa": 1.162,
+      "latent_cosine": 0.7153,
+      "psnr_db": 10.23,
+      "ssim": 0.1763
+    }
+  ]
+}
