@@ -31,8 +31,8 @@
 \newcommand{\Mref}{M_{\mathrm{ref}}}
 \newcommand{\Xref}{X_{\mathrm{ref}}}
 
-\title{\textbf{Why Training-Free FFN Channel Skipping Fails on Video DiTs:\\
-An Empirical Falsification, the \texorpdfstring{$\Acache$}{A\_cache}--Compute Trilemma,\\
+\title{\textbf{Why Training-Free FFN Channel Skipping Fails on Video DiTs:\\[3pt]
+An Empirical Falsification, the \texorpdfstring{$\Acache$}{A\_cache}--Compute Trilemma,\\[2pt]
 and Reusable Zero-Copy Sparse Triton Kernels}}
 
 \author{
@@ -58,12 +58,12 @@ Video Diffusion Transformers (DiTs)~\citep{dit2023} such as Wan~2.1~\citep{wan20
 
 Inspired by training-free LLM activation sparsity~\citep{teal2024,prox2026} and column-sparse delta caching in image DiTs~\citep{chipmunk2025}, a natural systems proposal is \textbf{training-free, stateless, tile-grouped FFN channel skipping}: partition the $N$ video tokens into coarse compute-bound spatiotemporal tiles ($\Mtile \ge 512$), probe a small anchor subset ($\rho=3\%$--$5\%$) to score output-norm channel salience, and execute only the top $\Kact = (1-s)F$ channels using zero-copy indexed-channel GPU kernels—requiring \textbf{0~GB} of cross-step activation cache.
 
-Rather than spending months engineering end-to-end multi-backbone kernels on an untested sparsity assumption, we executed a strict Phase~0 falsification protocol on real \textsc{Wan~2.1-T2V-1.3B} weights and verified every systems and algorithmic claim end-to-end. Our empirical findings expose two fundamental barriers that invalidate training-free FFN channel skipping on unmodified pretrained GELU video DiTs:
+Rather than spending months engineering end-to-end multi-backbone kernels on an untested sparsity assumption, we executed a rigorous pre-implementation validation on real \textsc{Wan~2.1-T2V-1.3B} weights and verified every systems and algorithmic claim end-to-end. Our empirical findings expose two fundamental barriers that invalidate training-free FFN channel skipping on unmodified pretrained GELU video DiTs:
 
 \begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
   \item \textbf{Pretrained Wan~2.1 GELU FFNs are dense, not sparse.} Extrapolating the $\sim$80\% element-level sparsity observed in ReLU/SwiGLU LLMs or synthetic benchmarks is dangerously misleading. On real Wan~2.1-1.3B activations, only \textbf{17.3\%} of post-GELU values satisfy $|Z|<0.05$, while \textbf{68.0\%} reside in GELU's negative lobe ($Z<-0.01$). Retaining 95\% of stateless output energy requires keeping \textbf{57.2\%--88.1\%} of channels (mean $\approx$75\%). Even with an exact oracle mask, stateless skipping at 50\%--70\% incurs \textbf{44.9\%--59.6\%} per-layer relative $L_2$ error, collapsing video quality to \textbf{8.57--9.34~dB PSNR}.
   \item \textbf{The $\Acache$--compute trilemma in delta caching.} Chipmunk~\citep{chipmunk2025} avoids zeroing the negative lobe by caching dense reference activations $\Acache \in \R^{B\times N\times F}$ across steps—an affordable 7.2~GB on image FLUX.1-dev ($N=4{,}096$) that balloons to \textbf{41.5--440.7~GB} in BF16 on 480p--720p video. Eliminating $\Acache$ by storing only $(\Xref,\Mref)\in (\R^{B\times N\times D})^2$ cuts cache footprint by \textbf{3.44$\times$--6.87$\times$}, but forces recomputing reference activations on active channels. This raises delta-step compute to $1.5(1-s)\times$ dense FLOPs, imposing a hard \textbf{33.3\% skip break-even floor}. Combined with large real consecutive-step drift (\textbf{15.9\%--45.5\%} even at 50 steps), no operating point achieves both wall-clock speedup ($>1.0\times$) and pixel fidelity ($\ge 25$~dB PSNR).
-  \item \textbf{Reusable systems assets \& Path~A pilot signal.} Our failure is strictly algorithmic, not numerical: at $K_{\mathrm{act}}=F$ (0\% skip), our zero-copy Triton kernels match cuBLAS to \textbf{0.0040} relative $L_2$ error (and zero-delta identity holds to \textbf{$6.98\times 10^{-9}$}). They deliver \textbf{2.30$\times$ in-model / 3.12$\times$ standalone} stateless FFN speedup and \textbf{2.32$\times$--4.34$\times$} fused single-load dual-dot delta kernel speedup over dense cuBLAS on an RTX~4060 Laptop GPU, while avoiding the 3D weight copy cliff of \texttt{torch.\_grouped\_mm}. Furthermore, a 18-second single-layer \emph{shifted-ReLU} distillation pilot on Wan~2.1 Layer~15 flips exact-zero sparsity to \textbf{70.8\%} and cuts held-out tile-skip error by \textbf{15--16 percentage points}, pointing clearly toward training-based sparsity recovery~\citep{splitmoe2026,dit2moe2026,rtlynx2026}.
+  \item \textbf{Reusable systems assets \& distillation pilot signal.} Our failure is strictly algorithmic, not numerical: at $K_{\mathrm{act}}=F$ (0\% skip), our zero-copy Triton kernels match cuBLAS to \textbf{0.0040} relative $L_2$ error (and zero-delta identity holds to \textbf{$6.98\times 10^{-9}$}). They deliver \textbf{2.30$\times$ in-model / 3.12$\times$ standalone} stateless FFN speedup and \textbf{2.32$\times$--4.34$\times$} fused single-load dual-dot delta kernel speedup over dense cuBLAS on an RTX~4060 Laptop GPU, while avoiding the 3D weight copy cliff of \texttt{torch.\_grouped\_mm}. Furthermore, an 18-second single-layer \emph{shifted-ReLU} distillation pilot on Wan~2.1 Layer~15 flips exact-zero sparsity to \textbf{70.8\%} and cuts held-out tile-skip error by \textbf{15--16 percentage points}, pointing clearly toward training-based sparsity recovery~\citep{splitmoe2026,dit2moe2026,rtlynx2026}.
 \end{enumerate}
 
 %==============================================================================
@@ -103,7 +103,7 @@ Note that cross-attention projects $Q, O$ over $N$ video tokens ($2ND^2$ each) a
 \toprule
 Model & Tokens $N$ & SA Sp. & FFN \% & Chipmunk Cache \\
 \midrule
-CogVideoX-5B (480p, 49f) & 17,550 & 90\% & 60.80\% & -- \\
+CogVideoX-5B (480p, 49f) & 17,550 & 90\% & 60.80\% & 45.57 GB \\
 Wan 2.1-1.3B (480p, 81f) & 32,760 & 90\% & 51.55\% & 41.55 GB \\
 Hunyuan-13B (720p, 129f) & 118,800 & 95\% & 50.39\% & 440.7 GB \\
 Wan 2.1-14B (720p, 81f)  & 75,600 & 95\% & 41.25\% & 230.5 GB \\
@@ -165,12 +165,12 @@ We evaluate the real \textsc{Wan~2.1-T2V-1.3B-Diffusers} BF16 checkpoint (30 lay
 \begin{figure*}[t]
   \centering
   \includegraphics[width=0.98\textwidth]{figures/fig1_activation_and_oracle.pdf}
-  \caption{(a) Measured real \textsc{Wan~2.1-T2V-1.3B} activation profile across 10 layers (mid-step): 55.1\%--72.0\% of activations occupy GELU's negative lobe ($Z<-0.01$), forcing 57.2\%--88.1\% of channels to be kept to retain 95\% of output energy. (b) Stage~1 exact-oracle tile sweep (7 layers, mid-step, \texttt{832$\times$480}, 21f): every partition stays far above the 5\% GO and 20\% Hard-KILL thresholds.}
+  \caption{(a) Measured real \textsc{Wan~2.1-T2V-1.3B} activation profile across 10 layers (mid-step): 55.1\%--72.0\% of activations occupy GELU's negative lobe ($Z<-0.01$), forcing 57.2\%--88.1\% of channels to be kept to retain 95\% of output energy. (b) Exact-oracle tile sweep (7 layers, mid-step, \texttt{832$\times$480}, 21f): every partition stays far above the 5\% target and 20\% abort thresholds.}
   \label{fig:act_oracle}
 \end{figure*}
 
-\subsection{Stateless Skipping Hits the Hard-KILL Gate}
-As shown in Figure~\ref{fig:act_oracle}, real Wan~2.1-1.3B activations exhibit only \textbf{17.3\%} near-zero sparsity ($|Z|<0.05$) and \textbf{68.0\%} negative-lobe occupancy ($Z<-0.01$). Even with an exact oracle mask at $\Mtile\approx 512$, relative $L_2$ error is \textbf{44.90\% / 52.15\% / 56.34\% / 59.55\%} at 50\% / 60\% / 65\% / 70\% skip—more than double the 20\% Hard-KILL threshold. Global partitioning ($G=1$) and semantic $k$-means ($G=16$) differ by only $\sim$2--4 percentage points, proving the failure is intrinsic to the dense GELU distribution, not tile geometry.
+\subsection{Stateless Skipping Exceeds the Error Threshold}
+As shown in Figure~\ref{fig:act_oracle}, real Wan~2.1-1.3B activations exhibit only \textbf{17.3\%} near-zero sparsity ($|Z|<0.05$) and \textbf{68.0\%} negative-lobe occupancy ($Z<-0.01$). Even with an exact oracle mask at $\Mtile\approx 512$, relative $L_2$ error is \textbf{44.90\% / 52.15\% / 56.34\% / 59.55\%} at 50\% / 60\% / 65\% / 70\% skip—more than double our 20\% abort threshold. Global partitioning ($G=1$) and semantic $k$-means ($G=16$) differ by only $\sim$2--4 percentage points, proving the failure is intrinsic to the dense GELU distribution, not tile geometry.
 
 Interestingly, the \emph{auxiliary} components validated cleanly: hybrid anchor probing achieved \textbf{93.72\%} ($\rho=5\%$, 2.5\% FLOPs) and \textbf{96.56\%} ($\rho=10\%$, 5.0\% FLOPs) oracle energy recall—decisively beating rank-128 SVD (\textbf{85.80\%}, 4.88\% FLOPs)—and reusing step $\tau-1$'s mask captured \textbf{99.46\%} of energy (Jaccard 0.863). Yet offline mean-bias compensation ($\Delta b_{2,g}$) reduced 60\%-skip error only from \textbf{54.76\%} to \textbf{46.54\%}, and 30-layer$\times$5-bin MCKP-DP lowered distortion by only \textbf{2.7\%} (74.946 vs.\ 77.014). End-to-end generation collapsed to \textbf{8.57--9.34~dB PSNR} (Table~\ref{tab:e2e}).
 
@@ -232,7 +232,7 @@ Switching to \texttt{delta\_tile\_ffn} cut Layer~15 oracle error by \textbf{3.8$
 \end{figure*}
 
 \paragraph{Synthetic benchmark caveat.}
-Earlier in our Phase~0 sprint, a synthetic spatiotemporal generator with explicit negative bias ($b_1=-2.85$, yielding 82.6\% near-zero activations) passed all five GO gates ($<5\%$ error at 70\% skip, $>29$~dB CFG PSNR). Real Wan~2.1-1.3B falsified that assumption immediately. We emphasize that sparsity papers must falsify on \emph{real checkpoint activations} before investing in full kernel stacks.
+Earlier in our validation, a synthetic spatiotemporal generator with explicit negative bias ($b_1=-2.85$, yielding 82.6\% near-zero activations) passed all five accuracy and latency checks ($<5\%$ error at 70\% skip, $>29$~dB CFG PSNR). Real Wan~2.1-1.3B falsified that assumption immediately. We emphasize that sparsity studies must validate on \emph{real checkpoint activations} before investing in full kernel stacks.
 
 \begin{figure*}[!t]
   \centering
@@ -242,19 +242,19 @@ Earlier in our Phase~0 sprint, a synthetic spatiotemporal generator with explici
 \end{figure*}
 
 %==============================================================================
-\section{Verified Kernel Speedups \& Path A Pilot}
+\section{Verified Kernel Speedups \& Distillation Pilot}
 %==============================================================================
 
 \subsection{Zero-Copy Triton Kernel Performance}
 Figure~\ref{fig:mem_ker}b reports standalone RTX~4060 BF16 microbenchmarks. On full Wan~2.1-1.3B 480p ($N=32{,}760$, 70\% skip), our stateless zero-copy kernel achieves \textbf{21.02~ms (3.12$\times$)} vs.\ \textbf{65.49~ms} dense cuBLAS and \textbf{34.29~ms (1.91$\times$)} for a naive 3D-copy baseline (\textbf{2.74$\times$} with live 4\% anchor probing). For the fused single-load dual-dot delta kernel ($N=9{,}360$), measured speedups closely match our $2/[3(1-s)]$ model: \textbf{1.76$\times$ / 2.32$\times$ / 3.44$\times$ / 4.34$\times$} at 60\% / 70\% / 80\% / 85\% skip (\textbf{1.55$\times$ / 1.97$\times$ / 2.70$\times$ / 3.15$\times$} including live 4\% drift probing).
 
-\subsection{Path A Pilot: Single-Layer Shifted-ReLU Distillation}
+\subsection{Single-Layer Shifted-ReLU Distillation Pilot}
 To test whether \emph{training} resolves the negative-lobe wall, we replaced Layer~15's GELU with learnable shifted-ReLU $\mathrm{ReLU}(z-\tau)$ and distilled against the frozen teacher using only \textbf{3 prompts} (23,400 tokens, \texttt{lr}=$10^{-4}$, 600 steps, 17.8~s on RTX~4060), evaluating on unseen held-out \textbf{Prompt~\#3} ($\Mtile\approx 512$). As Figure~\ref{fig:path_a} shows, exact-zero sparsity jumped from \textbf{15.3\%} (near-zero GELU) to \textbf{68.3\%--70.8\%}, reducing held-out tile-grouped skip error by \textbf{15.2--16.2 percentage points} across 50\%--80\% skip (e.g., 53.12\% $\to$ \textbf{36.93\%} at 50\% skip; 66.76\% $\to$ \textbf{51.45\%} at 70\% skip). However, closing the remaining gap to $<5\%$ requires substantially larger video datasets (hundreds of prompts; our 3-prompt pilot shows a 14.4\% train vs.\ 21.8\% held-out gap at 0\% skip) and a \emph{tile-level group-lasso} penalty ($\sum_{g,j}\|Z_{g,:,j}\|_2$) so zeros align into shared tile columns rather than scattering elementwise.
 
 \begin{figure}[!t]
   \centering
   \includegraphics[width=0.98\columnwidth]{figures/fig4_path_a_relufy.pdf}
-  \caption{Path~A pilot on unseen held-out Prompt~\#3 (Wan~2.1 Layer~15). Just 18~s of shifted-ReLU distillation on 3 prompts flips sparsity to 70.8\% exact zeros and cuts tile-skip error by 15--16 percentage points, though data starvation and element-vs-column misalignment leave error above 36\%.}
+  \caption{Shifted-ReLU distillation pilot on unseen held-out Prompt~\#3 (Wan~2.1 Layer~15). Just 18~s of distillation on 3 prompts flips sparsity to 70.8\% exact zeros and cuts tile-skip error by 15--16 percentage points, though data starvation and element-vs-column misalignment leave error above 36\%.}
   \label{fig:path_a}
 \end{figure}
 
@@ -264,7 +264,7 @@ To test whether \emph{training} resolves the negative-lobe wall, we replaced Lay
 %==============================================================================
 
 \paragraph{Limitations.}
-Our real-model experiments evaluate one backbone (\textsc{Wan~2.1-T2V-1.3B}) and primarily one prompt (Prompt~\#0; Prompt~\#3 held out in Path~A) on a consumer RTX~4060 Laptop GPU (8~GB VRAM). We do not benchmark head-to-head against Chipmunk's official CUDA kernel on H100/B200, nor do we evaluate full-suite intrinsic faithfulness benchmarks such as VBench-2.0~\citep{vbench2_2025} or run multi-GPU full-model shifted-ReLU distillation. Nevertheless, the core negative findings—68\% negative-lobe occupancy, 44.9\%--59.6\% exact-oracle stateless error, and 15.9\%--45.5\% single-step drift—are intrinsic properties of the pretrained checkpoint weights and scheduler dynamics.
+Our real-model experiments evaluate one backbone (\textsc{Wan~2.1-T2V-1.3B}) and primarily one prompt (Prompt~\#0; Prompt~\#3 held out in the distillation pilot) on a consumer RTX~4060 Laptop GPU (8~GB VRAM). We do not benchmark head-to-head against Chipmunk's official CUDA kernel on H100/B200, nor do we evaluate full-suite intrinsic faithfulness benchmarks such as VBench-2.0~\citep{vbench2_2025} or run multi-GPU full-model shifted-ReLU distillation. Nevertheless, the core negative findings—68\% negative-lobe occupancy, 44.9\%--59.6\% exact-oracle stateless error, and 15.9\%--45.5\% single-step drift—are intrinsic properties of the pretrained checkpoint weights and scheduler dynamics.
 
 \paragraph{Conclusion.}
 We empirically falsified training-free FFN channel skipping on unmodified \textsc{Wan~2.1-T2V-1.3B}. Pretrained video DiT GELU FFNs are dense (68\% negative-lobe occupancy), and eliminating Chipmunk's massive $\Acache$ via delta recomputation runs directly into a 33.3\% FLOP break-even floor and compounding step drift. Consequently, real FFN sparsity acceleration in video DiTs requires either (i) sparsity-recovery training (e.g., shifted-ReLU with tile-level group-lasso) or (ii) natively sparse/MoE video architectures~\citep{splitmoe2026,dit2moe2026}, at which point our verified zero-copy Triton indexed-channel kernels drop in directly for 2.3$\times$--4.3$\times$ FFN speedups.

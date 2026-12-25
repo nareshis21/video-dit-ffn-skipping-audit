@@ -83,14 +83,14 @@ def fig1_activation_and_oracle() -> None:
     for name, color, mk, ls in series:
         vals = [s1[name][f"{s}%"] * 100 for s in skips]
         ax.plot(skips, vals, marker=mk, linestyle=ls, lw=1.8, markersize=5, color=color, label=name)
-    ax.axhline(20.0, color=PAL["red"], linestyle="--", lw=1.5, label="Hard-KILL gate (20%)")
-    ax.axhline(5.0, color=PAL["teal"], linestyle=":", lw=1.5, label="GO gate (5%)")
+    ax.axhline(20.0, color=PAL["red"], linestyle="--", lw=1.5, label="Abort threshold (20%)")
+    ax.axhline(5.0, color=PAL["teal"], linestyle=":", lw=1.5, label="Target threshold (5%)")
     ax.set_xlabel("Stateless Channel Skip Ratio (%)")
     ax.set_ylabel("Relative $L_2$ FFN Error (%)")
     ax.set_title("(b) Exact-Oracle Tile Sweep (Mid-Step, 7 Layers)")
     ax.set_xticks(skips)
     ax.set_ylim(0, 68)
-    ax.legend(loc="upper left", ncol=2, fontsize=7.0, frameon=True, framealpha=0.92)
+    ax.legend(loc="lower right", ncol=2, fontsize=6.9, frameon=True, framealpha=0.94, bbox_to_anchor=(1.0, 0.31))
 
     fig.tight_layout(w_pad=2.2)
     fig.savefig(OUT_DIR / "fig1_activation_and_oracle.pdf")
@@ -231,10 +231,10 @@ def fig4_path_a_relufy() -> None:
             disp = "Frozen GELU (15.3% near-zero)"
         ax.plot(skips, ys, marker=mk, linestyle=ls, lw=1.9, markersize=5.2, color=color, label=disp)
 
-    ax.axhline(5.0, color=PAL["gray"], linestyle=":", lw=1.3, label="Phase 0 target (5%)")
+    ax.axhline(5.0, color=PAL["gray"], linestyle=":", lw=1.3, label="Target threshold (5%)")
     ax.set_xlabel("Held-Out Tile-Grouped Channel Skip Ratio (%)")
-    ax.set_ylabel("Relative $L_2$ FFN Error (%) — Unseen Prompt #3")
-    ax.set_title("Path A Pilot: Layer-15 Shifted-ReLU Distillation (18 s, 3 Prompts)")
+    ax.set_ylabel("Relative $L_2$ FFN Error (%)")
+    ax.set_title("Shifted-ReLU Distillation Pilot (18 s, Unseen Prompt #3)")
     ax.set_xticks(skips)
     ax.set_ylim(0, 82)
     ax.legend(loc="upper left", fontsize=7.6, frameon=True, framealpha=0.93)
