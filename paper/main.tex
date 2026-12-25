@@ -8,6 +8,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{graphicx}
+\usepackage{placeins}
 \usepackage{xcolor}
 \usepackage{hyperref}
 \usepackage{enumitem}
@@ -226,7 +227,7 @@ Switching to \texttt{delta\_tile\_ffn} cut Layer~15 oracle error by \textbf{3.8$
 \paragraph{Synthetic benchmark caveat.}
 Earlier in our Phase~0 sprint, a synthetic spatiotemporal generator with explicit negative bias ($b_1=-2.85$, yielding 82.6\% near-zero activations) passed all five GO gates ($<5\%$ error at 70\% skip, $>29$~dB CFG PSNR). Real Wan~2.1-1.3B falsified that assumption immediately. We emphasize that sparsity papers must falsify on \emph{real checkpoint activations} before investing in full kernel stacks.
 
-\begin{figure*}[t]
+\begin{figure*}[!t]
   \centering
   \includegraphics[width=0.98\textwidth]{figures/fig3_memory_and_kernels.pdf}
   \caption{(a) Cross-step cache footprint comparison (CFG $B=2$, log scale): Zero-$\Acache$ $(\Xref,\Mref)$ cuts Chipmunk's BF16 cache by 3.44$\times$ (BF16) and 6.87$\times$ (INT8) on Wan~2.1-1.3B. (b) Verified RTX~4060 BF16 kernel speedups over dense cuBLAS and naive 3D weight copying. Measured fused delta speedups closely track the analytical $2/[3(1-s)]$ curve.}
@@ -243,13 +244,14 @@ Figure~\ref{fig:mem_ker}b reports standalone RTX~4060 BF16 microbenchmarks. On f
 \subsection{Path A Pilot: Single-Layer Shifted-ReLU Distillation}
 To test whether \emph{training} resolves the negative-lobe wall, we replaced Layer~15's GELU with learnable shifted-ReLU $\mathrm{ReLU}(z-\tau)$ and distilled against the frozen teacher using only \textbf{3 prompts} (23,400 tokens, \texttt{lr}=$10^{-4}$, 600 steps, 17.8~s on RTX~4060), evaluating on unseen held-out \textbf{Prompt~\#3} ($\Mtile\approx 512$). As Figure~\ref{fig:path_a} shows, exact-zero sparsity jumped from \textbf{15.3\%} (near-zero GELU) to \textbf{68.3\%--70.8\%}, reducing held-out tile-grouped skip error by \textbf{15.2--16.2 percentage points} across 50\%--80\% skip (e.g., 53.12\% $\to$ \textbf{36.93\%} at 50\% skip; 66.76\% $\to$ \textbf{51.45\%} at 70\% skip). However, closing the remaining gap to $<5\%$ requires substantially larger video datasets (hundreds of prompts; our 3-prompt pilot shows a 14.4\% train vs.\ 21.8\% held-out gap at 0\% skip) and a \emph{tile-level group-lasso} penalty ($\sum_{g,j}\|Z_{g,:,j}\|_2$) so zeros align into shared tile columns rather than scattering elementwise.
 
-\begin{figure}[t]
+\begin{figure}[!t]
   \centering
-  \includegraphics[width=\columnwidth]{figures/fig4_path_a_relufy.pdf}
+  \includegraphics[width=0.98\columnwidth]{figures/fig4_path_a_relufy.pdf}
   \caption{Path~A pilot on unseen held-out Prompt~\#3 (Wan~2.1 Layer~15). Just 18~s of shifted-ReLU distillation on 3 prompts flips sparsity to 70.8\% exact zeros and cuts tile-skip error by 15--16 percentage points, though data starvation and element-vs-column misalignment leave error above 36\%.}
   \label{fig:path_a}
 \end{figure}
 
+\FloatBarrier
 %==============================================================================
 \section{Limitations and Conclusion}
 %==============================================================================
@@ -260,6 +262,7 @@ Our real-model experiments evaluate one backbone (\textsc{Wan~2.1-T2V-1.3B}) and
 \paragraph{Conclusion.}
 We empirically falsified training-free FFN channel skipping on unmodified \textsc{Wan~2.1-T2V-1.3B}. Pretrained video DiT GELU FFNs are dense (68\% negative-lobe occupancy), and eliminating Chipmunk's massive $\Acache$ via delta recomputation runs directly into a 33.3\% FLOP break-even floor and compounding step drift. Consequently, real FFN sparsity acceleration in video DiTs requires either (i) sparsity-recovery training (e.g., shifted-ReLU with tile-level group-lasso) or (ii) natively sparse/MoE video architectures~\citep{splitmoe2026,dit2moe2026}, at which point our verified zero-copy Triton indexed-channel kernels drop in directly for 2.3$\times$--4.3$\times$ FFN speedups.
 
+\FloatBarrier
 \bibliographystyle{plainnat}
 \bibliography{references}
 
